@@ -23,3 +23,11 @@
 //
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+
+Cypress.Commands.add('loginToApplication', () => { 
+    cy.visit('/')
+    cy.contains('Sign in').click()
+    cy.get('[placeholder="Email"]').type('cyuser@qqq.com')
+    cy.get('[placeholder="Password"]').type('Welcome12345')
+    cy.contains('button', 'Sign in').click()
+ })

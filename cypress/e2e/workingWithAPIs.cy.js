@@ -2,4 +2,6 @@
 
 it('first test', () => {
 
+    cy.loginToApplication()
+
 })
