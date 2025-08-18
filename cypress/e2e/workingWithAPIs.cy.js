@@ -2,6 +2,8 @@
 
 it('first test', () => {
 
+    cy.intercept('GET', '**/tags', { fixture: 'tags.json' })
+    cy.intercept('GET', '**/articles*', { fixture: 'articles.json' })
     cy.loginToApplication()
 
 })
