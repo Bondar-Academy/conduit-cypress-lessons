@@ -17,7 +17,7 @@ it('modify api response', () => {
     cy.get('app-favorite-button').first().should('contain.text', '9999999')
 })
 
-it.only('waiting for apis', () => {
+it('waiting for apis', () => {
     cy.intercept('GET', '**/articles*').as('artcileApiCall')
     cy.loginToApplication()
     cy.wait('@artcileApiCall').then( apiArticleObject => {
@@ -26,4 +26,8 @@ it.only('waiting for apis', () => {
     cy.get('app-article-list').invoke('text').then( allArticleTexts => {
         expect(allArticleTexts).to.contain('Bondar Academy')
     })
+})
+
+it.only('delete article', () => {
+    
 })
