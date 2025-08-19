@@ -1,14 +1,14 @@
 /// <reference types="cypress" />
 
 it('first test', () => {
-    cy.intercept({method: 'GET', pathname: 'tags'}, { fixture: 'tags.json' })
+    cy.intercept({ method: 'GET', pathname: 'tags' }, { fixture: 'tags.json' })
     cy.intercept('GET', '**/articles*', { fixture: 'articles.json' })
     cy.loginToApplication()
 })
 
 it('modify api response', () => {
     cy.intercept('GET', '**/articles*', req => {
-        req.continue( res => {
+        req.continue(res => {
             res.body.articles[0].favoritesCount = 9999999
             res.send(res.body)
         })
@@ -20,14 +20,52 @@ it('modify api response', () => {
 it('waiting for apis', () => {
     cy.intercept('GET', '**/articles*').as('artcileApiCall')
     cy.loginToApplication()
-    cy.wait('@artcileApiCall').then( apiArticleObject => {
+    cy.wait('@artcileApiCall').then(apiArticleObject => {
         expect(apiArticleObject.response.body.articles[0].title).to.contain('Bondar Academy')
     })
-    cy.get('app-article-list').invoke('text').then( allArticleTexts => {
+    cy.get('app-article-list').invoke('text').then(allArticleTexts => {
         expect(allArticleTexts).to.contain('Bondar Academy')
     })
 })
 
 it.only('delete article', () => {
-    
+
+    cy.request({
+        url: 'https://conduit-api.bondaracademy.com/api/users/login',
+        method: 'POST',
+        body: {
+            "user": {
+                "email": "cyuser@qqq.com",
+                "password": "Welcome12345"
+            }
+        }
+    }).then(response => {
+        expect(response.status).to.equal(200)
+        const accessToken = 'Token ' + response.body.user.token
+
+        cy.request({
+            url: 'https://conduit-api.bondaracademy.com/api/articles/',
+            method: 'POST',
+            body: {
+                "article": {
+                    "title": "Test title Cypress",
+                    "description": "Some description",
+                    "body": "This is a body",
+                    "tagList": []
+                }
+            },
+            headers: {'Authorization': accessToken}
+        }).then( response => {
+            expect(response.status).to.equal(201)
+            expect(response.body.article.title).to.equal('Test title Cypress')
+        })
+    })
+
+    cy.loginToApplication()
+    cy.contains('Test title Cypress').click()
+    cy.intercept('GET', '**/articles*').as('artcileApiCall')
+    cy.contains('button', 'Delete Article').first().click()
+    cy.wait('@artcileApiCall')
+    cy.get('app-article-list').should('not.contain.text', 'Test title Cypress')
+
 })
