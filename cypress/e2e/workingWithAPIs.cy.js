@@ -28,8 +28,7 @@ it('waiting for apis', () => {
     })
 })
 
-it.only('delete article', () => {
-
+it('delete article', () => {
     cy.request({
         url: 'https://conduit-api.bondaracademy.com/api/users/login',
         method: 'POST',
@@ -67,5 +66,8 @@ it.only('delete article', () => {
     cy.contains('button', 'Delete Article').first().click()
     cy.wait('@artcileApiCall')
     cy.get('app-article-list').should('not.contain.text', 'Test title Cypress')
+})
 
+it.only('api testing', () => {
+    
 })
