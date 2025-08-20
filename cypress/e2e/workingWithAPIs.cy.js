@@ -29,19 +29,9 @@ it('waiting for apis', () => {
 })
 
 it('delete article', () => {
-    cy.request({
-        url: 'https://conduit-api.bondaracademy.com/api/users/login',
-        method: 'POST',
-        body: {
-            "user": {
-                "email": "cyuser@qqq.com",
-                "password": "Welcome12345"
-            }
-        }
-    }).then(response => {
-        expect(response.status).to.equal(200)
-        const accessToken = 'Token ' + response.body.user.token
-
+    cy.loginToApplication()
+    
+    cy.get('@accessToken').then(accessToken => {
         cy.request({
             url: 'https://conduit-api.bondaracademy.com/api/articles/',
             method: 'POST',
@@ -53,14 +43,14 @@ it('delete article', () => {
                     "tagList": []
                 }
             },
-            headers: {'Authorization': accessToken}
+            headers: {'Authorization': 'Token '+accessToken}
         }).then( response => {
             expect(response.status).to.equal(201)
             expect(response.body.article.title).to.equal('Test title Cypress')
         })
     })
 
-    cy.loginToApplication()
+    
     cy.contains('Test title Cypress').click()
     cy.intercept('GET', '**/articles*').as('artcileApiCall')
     cy.contains('button', 'Delete Article').first().click()
@@ -68,7 +58,7 @@ it('delete article', () => {
     cy.get('app-article-list').should('not.contain.text', 'Test title Cypress')
 })
 
-it.only('api testing', () => {
+it('api testing', () => {
     cy.request({
         url: 'https://conduit-api.bondaracademy.com/api/users/login',
         method: 'POST',
