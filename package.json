@@ -6,6 +6,7 @@
     "cy_run_QA": "npx cypress open --env username=$USER_NAME,password=$PASSWORD"
   },
   "devDependencies": {
+    "@faker-js/faker": "^10.1.0",
     "cypress": "^15.5.0"
   }
 }
