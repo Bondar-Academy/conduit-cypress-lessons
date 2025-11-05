@@ -1,11 +1,19 @@
 const { defineConfig } = require("cypress");
 
 module.exports = defineConfig({
+
+  env: {
+    username: 'cyuser@qqq.com',
+    password: 'Welcome12345',
+    apiUrl: 'https://conduit-api.bondaracademy.com/api'
+  },
   
   e2e: {
     baseUrl: 'https://conduit.bondaracademy.com/',
     setupNodeEvents(on, config) {
-      // implement node event listeners here
+      config.env.username = process.env.USER_NAME,
+      config.env.password = process.env.PASSWORD
+      return config
     },
   },
   viewportWidth: 1280,

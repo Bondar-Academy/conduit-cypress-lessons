@@ -1,7 +1,9 @@
 {
   "name": "conduit-cypress",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "cy_run_dev": "npx cypress open --env username='helloDEV@test.com',password='123123'",
+    "cy_run_QA": "npx cypress open --env username=$USER_NAME,password=$PASSWORD"
   },
   "devDependencies": {
     "cypress": "^15.5.0"

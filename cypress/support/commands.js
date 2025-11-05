@@ -26,12 +26,12 @@
 
 Cypress.Commands.add('loginToApplication', () => {
     cy.request({
-        url: 'https://conduit-api.bondaracademy.com/api/users/login',
+        url: Cypress.env('apiUrl')+'/users/login',
         method: 'POST',
         body: {
             "user": {
-                "email": "cyuser@qqq.com",
-                "password": "Welcome12345"
+                "email": Cypress.env('username'),
+                "password": Cypress.env('password')
             }
         }
     }).then( response => {
