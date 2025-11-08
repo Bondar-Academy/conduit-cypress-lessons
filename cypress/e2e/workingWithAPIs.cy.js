@@ -1,13 +1,13 @@
 /// <reference types="cypress" />
 import { faker } from '@faker-js/faker';
 
-it('first test', () => {
+it('first test', {tags: '@smoke'},() => {
     cy.intercept({ method: 'GET', pathname: 'tags' }, { fixture: 'tags.json' })
     cy.intercept('GET', '**/articles*', { fixture: 'articles.json' })
     cy.loginToApplication()
 })
 
-it('modify api response', {retries: 2}, () => {
+it('modify api response', {retries: 2, tags: ['@smoke', '@likes']}, () => {
     cy.intercept('GET', '**/articles*', req => {
         req.continue(res => {
             res.body.articles[0].favoritesCount = 9999999
